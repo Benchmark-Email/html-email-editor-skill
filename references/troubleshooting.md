@@ -36,7 +36,9 @@ Find and delete any unsubscribe link, "manage preferences" or "update your prefe
 platform's merge tags in a footer (`*|UNSUB|*`, `{{unsubscribe}}`, `%%unsubscribe%%`, and
 similar).
 
-Benchmark adds its own compliant footer to every send. Anything left behind shows up twice.
+Benchmark adds its own compliant footer automatically, so anything left behind shows up twice.
+The exception is a footer built with all four of Benchmark's own footer tags. Benchmark does not
+add a second one in that case, so leave it in place.
 
 ## 4. Foreign merge tags
 
@@ -59,7 +61,9 @@ field names, and a malformed one renders as visible text in the inbox.
   broken image or nothing. This is easy to miss because both render perfectly in a browser
   preview. Ask for a PNG or JPG. Logos pulled from a website are the usual offender.
 - Any `src` that is a relative path, a `file://` path, or a `cid:` reference will not load.
-  Ask for a public https:// URL.
+  Ask for a public https:// URL or a link from their Benchmark image gallery.
+- A Benchmark image gallery link that will not load for you is not broken. Those links expire
+  outside Benchmark after 15 minutes but keep working in the email. Leave them as they are.
 - Any `http://` URL should become `https://`.
 - Add missing `alt` text, `width`, and `style="display:block; border:0; height:auto"`.
 - Flag any image carrying essential copy. Blocked images make it unreadable, and screen
@@ -69,7 +73,7 @@ field names, and a malformed one renders as visible text in the inbox.
 ## 6. Size
 
 Check the total byte count. Over 500 KB is rejected on save. The usual cause is embedded
-base64 images; the usual fix is hosting them.
+base64 images; the usual fix is uploading them to the Benchmark image gallery.
 
 ## 7. Width and structure
 
@@ -91,7 +95,7 @@ base64 images; the usual fix is hosting them.
   when it does the section renders as blank space. Browser previews never show this. Best fix is usually to rebuild the
   section as dark text on a light background.
 - **Any image URL that was constructed rather than retrieved.** Load it. A 404 renders as a
-  broken-image icon.
+  broken-image icon. Benchmark image gallery links are the exception, as noted under Images.
 
 ## 9. Links
 

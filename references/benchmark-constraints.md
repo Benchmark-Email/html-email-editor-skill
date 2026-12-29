@@ -40,24 +40,37 @@ Typical agency-built campaigns sit well under this. The realistic way to blow pa
 base64-embedding images. Base64 images are technically preserved, but they eat the budget
 fast and several clients clip or block them. Host images and link to them.
 
-## Bring your own hosted images
+## Images: hosted elsewhere or in the Benchmark image gallery
 
-There is no image gallery or media hosting in this editor. Every `src` must be a public
-https:// URL that loads without a login: your website's media library, a CDN, or wherever
-your images already live.
+Benchmark can host images for this editor, but you cannot upload them. Every `src` must be one
+of these:
 
-Externally hosted images render in the preview and pass through unchanged at send.
+- A public https:// URL that loads without a login, such as the brand's website or a CDN.
+  Externally hosted images render in the preview and pass through unchanged at send.
+- A link the person copied from their Benchmark image gallery and gave you.
+
+**Use gallery links exactly as given, even if they do not load for you.** Outside Benchmark, a
+copied gallery link expires after 15 minutes. Once it is in an email, Benchmark refreshes it
+automatically, so it keeps working. This is the one exception to only using image URLs you
+have loaded yourself.
 
 A file on someone's desktop cannot appear in anyone's inbox. If the brief supplies local
-filenames instead of URLs, ask for hosted addresses before building.
+filenames instead of URLs, give the person these options:
 
-## The compliance footer is always added
+- Upload the images to the Benchmark image gallery and send you the links before you build.
+- Add them after pasting the code, with the editor's **Add Image** button or by clicking an
+  image in the preview to replace it.
+- Import a ZIP file containing exactly one HTML file plus its images, up to 10 MB and 50
+  images. Benchmark adds the images to the gallery and updates the links.
 
-Benchmark appends a compliant footer to every send from this editor: unsubscribe link,
+## The compliance footer is added automatically
+
+Benchmark appends a compliant footer to sends from this editor: unsubscribe link,
 report-abuse link, company name, and physical mailing address.
 
-It is unconditional. Benchmark does not scan the HTML to see whether one is already there,
-and the footer cannot be styled or turned off. Writing your own means the recipient sees two.
+The person manages it in their Benchmark footer settings. The only time Benchmark leaves it out
+is when the HTML already contains all four of the account's own footer tags, which you cannot
+know. Anything else you write means the recipient sees two footers, so never write one.
 
 End the email on the content, the sign-off, or the call to action. Nothing legal or
 administrative goes after it.

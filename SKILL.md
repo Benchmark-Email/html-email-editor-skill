@@ -82,7 +82,8 @@ wrong with it. Work this list literally and fix what you find. Do not narrate th
 
 1. **Light text.** Every light `color:` value has a `background-color` on the *same* tag, not
    only on a parent. Otherwise make the text dark.
-2. **Images.** Every `src` is a URL you actually loaded. No `.svg`, no `.webp`. Every `img` has
+2. **Images.** Every `src` is a URL you actually loaded, or a Benchmark image
+   gallery link the person gave you. No `.svg`, no `.webp`. Every `img` has
    `alt`, `width`, and `display:block`.
 3. **Footer.** Search for "unsubscribe", "manage preferences", "opt out", "report abuse",
    "view in browser", and any street address or postal code. There must be none.
@@ -104,13 +105,13 @@ checks most of the same things mechanically — run it when you have a shell.
 ## Step 5 — handing it over
 
 **Prefer handing over a file.** When file tools are available, always write the HTML to a
-`.html` file and give the person that file. Benchmark's editor has an "Upload HTML File" path,
-so they drag the file in and never copy or paste anything. Every artifact problem below —
+`.html` file and give the person that file. Benchmark's editor has an "Import HTML or ZIP File"
+path, so they add the file and never copy or paste anything. Every artifact problem below —
 citation markers, status labels, stray code fences, a swallowed doctype — only exists on the
 copy-paste route. Handing over a file removes the whole class.
 
-Say so when you do it: "Download this and use Upload HTML File in Benchmark rather than
-pasting."
+Say so when you do it: "Download this and use Import HTML or ZIP File in Benchmark rather
+than pasting."
 
 **Falling back to the chat.** When file tools are unavailable, return the email as one complete
 document from `<!DOCTYPE html>` through `</html>`, in a single fenced code block. Never put the
@@ -143,8 +144,8 @@ These come from how Benchmark stores and sends the HTML. They are not style pref
 | No CSS auto-inlining | Every style that affects layout must be inline on the element |
 | Sanitized on save | No `<script>`, `<form>`, `<iframe>`, `<embed>`, `<object>`, or on* event handlers |
 | 500 KB maximum | Keep it lean; do not embed large base64 images |
-| No image hosting | Every `src` must be a public https:// URL |
-| Footer always added | Never write an unsubscribe link, preference link, or mailing address |
+| You cannot upload images | Use public https:// URLs or Benchmark image gallery links they give you |
+| Footer added automatically | Never write an unsubscribe link, preference link, or mailing address |
 | Link tracking rewrites hrefs | Plain complete https:// URLs only; no tracking pixels, no `#` anchors |
 | Preview is 600px / 375px | Build the container at 600px and check the mobile stack at 375px |
 
@@ -219,7 +220,8 @@ bands do not.
 Common, and it must not cost the customer four messages. Work in this order:
 
 1. **Look for a real file, and confirm it loads.** Check the favicon, the `og:image` meta tag,
-   and any press or brand page. Only use a URL you actually retrieved successfully. Never
+   and any press or brand page. Only use a URL you actually retrieved successfully, or a
+   Benchmark image gallery link the person gave you. Never
    construct one by pattern or swap an extension and hope — a guessed URL that 404s renders as
    a broken-image icon in every inbox, which is worse than having no logo.
 2. **If nothing turns up, do not stall the email.** Fold the question into your single batch of
@@ -254,7 +256,7 @@ Then tell the person to replace each placeholder inside Benchmark, using either:
 ## What never goes in the HTML
 
 - A footer, unsubscribe link, preference-center link, or physical mailing address. Benchmark
-  adds all of these to every send automatically, and they cannot be styled or skipped, so
+  adds these automatically, and the person manages them in their Benchmark footer settings, so
   writing your own produces two footers.
 - The subject line, and preview text in any form. Both are entered on Benchmark's email
   checklist after the design is finished, so do not build a hidden preheader block.
@@ -271,7 +273,7 @@ document. Never silently rewrite the design; if a fix changes how the email look
 After the HTML, give these steps once, in plain language:
 
 1. In Benchmark Email, start a new email and choose **Custom HTML**, then **Start from
-   Scratch** to paste or **Upload HTML File** to upload.
+   Scratch** to paste or **Import HTML or ZIP File** to upload.
 2. Check the live preview in both Desktop and Mobile views.
 3. Replace each placeholder with the **Personalize** button, or with the tag for that field
    from **Settings > Contact Fields**.
